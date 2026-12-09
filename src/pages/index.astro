@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import Logo from '../assets/kulusulu-logo.svg';
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Kulusulu</title>
+    <meta name="description" content="Kulusulu, an independent game studio." />
+    <meta name="theme-color" content="#0b0e14" />
+  </head>
+  <body>
+    <main>
+      <h1><Logo class="logo" /></h1>
+      <p class="tagline">Independent game studio. Site coming soon.</p>
+      <a class="contact" href="mailto:info@kulusulu.com">info@kulusulu.com</a>
+    </main>
+    <footer>© {year} Kulusulu</footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: dark;
+    --paper: #0b0e14;
+    --ink: #e8e8f0;
+    --muted: #9aa1ad;
+    --accent: #53d2c7;
+    --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+    --font-body: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 0 24px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .logo {
+    width: min(720px, 86vw);
+    height: auto;
+    color: var(--ink);
+  }
+
+  .tagline {
+    margin: 0;
+    text-wrap: balance;
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1vw + 0.9rem, 1.5rem);
+    color: var(--muted);
+  }
+
+  .contact {
+    font-size: 0.9375rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .contact:hover {
+    text-decoration: underline;
+  }
+
+  .contact:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 16px;
+    font: 0.8125rem var(--font-mono);
+    color: var(--muted);
+  }
+</style>
