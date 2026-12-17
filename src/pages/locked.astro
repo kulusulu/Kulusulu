@@ -1,0 +1,182 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import Logo from '../assets/kulusulu-logo.svg';
+
+// Shown while the site is not unveiled (see src/data/flags.ts and worker/index.ts)
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Kulusulu</title>
+    <meta name="description" content="Kulusulu, an independent game studio." />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main>
+      <h1><Logo class="logo" /></h1>
+      <p class="tagline">Independent game studio. Site coming soon.</p>
+      <a class="contact" href="mailto:info@kulusulu.com">info@kulusulu.com</a>
+      <form class="code-form" method="post" action="/unlock">
+        <label class="code-label" for="code">Have an access code?</label>
+        <div class="code-row">
+          <input id="code" class="code-input" name="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required />
+          <button class="code-button" type="submit">Unlock</button>
+        </div>
+        <input type="hidden" name="next" value="/" />
+        <p class="code-error" role="alert" hidden>That code did not work.</p>
+      </form>
+    </main>
+    <footer>© {year} Kulusulu</footer>
+  </body>
+</html>
+
+<script>
+  // Keep the page the visitor came for, and say so when a code was wrong
+  const params = new URLSearchParams(location.search);
+  const next = params.get('next');
+  const field = document.querySelector<HTMLInputElement>('.code-form [name="next"]');
+  if (field && next?.startsWith('/') && !next.startsWith('//')) field.value = next;
+  if (params.has('e')) document.querySelector<HTMLElement>('.code-error')?.removeAttribute('hidden');
+</script>
+
+<style is:global>
+  :root {
+    color-scheme: dark;
+    --paper: #0b0e14;
+    --ink: #e8e8f0;
+    --muted: #9aa1ad;
+    --accent: #53d2c7;
+    --paper-2: #141924;
+    --error: #ff8a80;
+    --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+    --font-body: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 0 24px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .logo {
+    width: min(720px, 86vw);
+    height: auto;
+    color: var(--ink);
+  }
+
+  .tagline {
+    margin: 0;
+    text-wrap: balance;
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1vw + 0.9rem, 1.5rem);
+    color: var(--muted);
+  }
+
+  .contact {
+    font-size: 0.9375rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .contact:hover {
+    text-decoration: underline;
+  }
+
+  .contact:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .code-form {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .code-label {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .code-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .code-input {
+    width: 9rem;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font: 1rem var(--font-mono);
+    letter-spacing: 0.3em;
+    text-align: center;
+  }
+
+  .code-button {
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--paper);
+    font: 600 0.9375rem var(--font-display);
+    cursor: pointer;
+  }
+
+  .code-button:hover {
+    filter: brightness(1.1);
+  }
+
+  .code-input:focus-visible,
+  .code-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .code-error {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--error);
+  }
+
+  footer {
+    position: fixed;
+    bottom: 16px;
+    font: 0.8125rem var(--font-mono);
+    color: var(--muted);
+  }
+</style>
