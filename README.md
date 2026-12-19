@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/icon.png" width="96" alt="Kulusulu"></p>
+
 # kulusulu.com
 
 Source of the website for Kulusulu, my independent game studio. Built with [Astro](https://astro.build) and deployed on Cloudflare Workers.
