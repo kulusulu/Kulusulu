@@ -23,6 +23,7 @@ const year = new Date().getFullYear();
     <main>
       <h1><Logo class="logo" /></h1>
       <p class="tagline">Independent game studio. Site coming soon.</p>
+      <a class="game" href="https://cupball.kulusulu.com">Cupball</a>
       <a class="contact" href="mailto:info@kulusulu.com">info@kulusulu.com</a>
     </main>
     <footer>© {year} Kulusulu</footer>
@@ -77,6 +78,26 @@ const year = new Date().getFullYear();
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 1vw + 0.9rem, 1.5rem);
     color: var(--muted);
+  }
+
+  .game {
+    padding: 10px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font: 600 1rem var(--font-display);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .game:hover {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .game:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 
   .contact {
