@@ -20,8 +20,7 @@ const year = new Date().getFullYear();
   </head>
   <body>
     <main>
-      <img class="icon" src="/images/icons/Cupball.webp" alt="" width="96" height="96" />
-      <h1 class="title">Cupball</h1>
+      <h1 class="title"><img class="icon" src="/images/icons/Cupball.webp" alt="" width="96" height="96" />Cupball</h1>
       <p class="tagline">A game by <a href="https://kulusulu.com">Kulusulu</a>. Coming soon.</p>
       <a class="contact" href="mailto:info@kulusulu.com">info@kulusulu.com</a>
     </main>
@@ -60,12 +59,15 @@ const year = new Date().getFullYear();
     text-align: center;
   }
 
-  .icon {
-    width: 96px;
-    height: 96px;
+  .title .icon {
+    width: 1.15em;
+    height: 1.15em;
   }
 
   .title {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
