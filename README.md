@@ -16,4 +16,6 @@ npm run build    # static site in dist/
 
 Every push to `main` deploys to kulusulu.com.
 
-The Kulusulu name and logo are not free to reuse.
+## License
+
+MIT for the code. The Kulusulu name and logo are not free to reuse.
